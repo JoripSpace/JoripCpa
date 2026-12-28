@@ -110,3 +110,5 @@ footer{display:flex;justify-content:space-between;gap:10px 40px;flex-wrap:wrap;p
 }
 @media(max-width:560px){.fees li{grid-template-columns:1fr auto;gap:2px 12px;border-bottom:4px dotted var(--line)}.fees li>i{display:none}.fees li p{grid-row:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+aside{padding:8px 20px;background:var(--ink);color:#fff;font-size:15px;text-align:center}
+aside a{color:inherit;font-weight:700}
