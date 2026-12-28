@@ -2,7 +2,7 @@
   "schema_version": 1,
   "slug": "jorip-cpa",
   "name": "회계법인 Jorip",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "회계법인을 위한 홈페이지 템플릿입니다. 흩어진 숫자가 재무제표와 그래프로 맞춰지며 업무를 소개하고, 외부감사 대상인지 바로 확인한 뒤 상담 신청을 받으세요.",
   "category": "business",
   "source_root": ".",
