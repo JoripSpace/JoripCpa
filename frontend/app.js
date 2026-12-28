@@ -60,7 +60,7 @@ const choose=(()=>{
  return (field,value)=>pickers.get(field)?.(value)
 })()
 
-// 업무 이름을 누르면 설명이 펼쳐지고, 첫 화면의 숫자가 그 업무의 모양으로 맞춰진다.
+// 업무 이름을 누르면 설명이 펼쳐지고, 메인 화면의 숫자가 그 업무의 모양으로 맞춰진다.
 const root=document.documentElement,works=$$('#works button')
 if('WebGL2RenderingContext' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches)root.classList.add('live')
 $('script[src^="/scene.js"]')?.addEventListener('error',()=>root.classList.remove('live'))

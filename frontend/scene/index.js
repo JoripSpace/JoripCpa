@@ -1,4 +1,4 @@
-// 회계법인 첫 화면: 흩어진 숫자가 흐르다가 재무제표, 저울, 그래프, 달력으로 맞춰진다.
+// 회계법인 메인 화면: 흩어진 숫자가 흐르다가 재무제표, 저울, 그래프, 달력으로 맞춰진다.
 import {makeShapes,GLYPHS,INK,RED} from './shapes.js'
 
 const MAX_PIXELS=8e6,REST=14,CELL=128,FONT=104,COLUMNS=8,ROWS=4 // REST: 손대지 않으면 멈추는 시간(초)
