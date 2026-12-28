@@ -1,12 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+<<<<<<< HEAD
   "name": "jorip-account",
   "main": "cms/extensions/preview.ts",
+=======
+  "name": "jorip-cpa",
+  "main": "src/index.ts",
+>>>>>>> main
   "compatibility_date": "2026-09-28",
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "jorip-account-local",
+      "database_name": "jorip-cpa-local",
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
@@ -14,7 +19,7 @@
   "r2_buckets": [
     {
       "binding": "STORAGE",
-      "bucket_name": "jorip-account-local"
+      "bucket_name": "jorip-cpa-local"
     }
   ],
   "build": {
