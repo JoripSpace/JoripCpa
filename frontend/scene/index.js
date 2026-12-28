@@ -1,7 +1,7 @@
 // 회계법인 첫 화면: 흩어진 숫자가 흐르다가 재무제표, 저울, 그래프, 달력으로 맞춰진다.
 import {makeShapes,GLYPHS,INK,RED} from './shapes.js'
 
-const MAX_PIXELS=1.8e6,REST=14,CELL=64,FONT=52,COLUMNS=8,ROWS=4 // REST: 손대지 않으면 멈추는 시간(초)
+const MAX_PIXELS=8e6,REST=14,CELL=128,FONT=104,COLUMNS=8,ROWS=4 // REST: 손대지 않으면 멈추는 시간(초)
 const COLORS=[[.09,.075,.04],[.85,.17,.07],[1,1,1]]
 const root=document.documentElement,clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 const HEAD='#version 300 es\nprecision highp float;\n'
@@ -10,8 +10,11 @@ layout(location=0) in vec4 aAt;layout(location=1) in vec4 aLook;
 uniform vec2 uSize;uniform float uRatio,uClear;flat out vec4 vLook;out vec3 vColor;out float vA;
 uniform vec3 uColors[3];
 void main(){
- gl_Position=vec4(aAt.x/uSize.x*2.-1.,1.-aAt.y/uSize.y*2.,0.,1.);
- gl_PointSize=aAt.z*uRatio*${(CELL/FONT).toFixed(4)};
+ // 제자리에 멈춘 숫자는 픽셀 눈금에 맞춰 또렷하게 그린다.
+ float size=aAt.z*uRatio*${(CELL/FONT).toFixed(4)};vec2 p=aAt.xy*uRatio;
+ if(abs(aAt.w)<.01){size=floor(size*.5+.5)*2.;p=floor(p+.5);}
+ p/=uSize*uRatio;gl_Position=vec4(p.x*2.-1.,1.-p.y*2.,0.,1.);
+ gl_PointSize=size;
  vLook=vec4(mod(aLook.x,${COLUMNS}.),floor(aLook.x/${COLUMNS}.),cos(aAt.w),sin(aAt.w));
  vColor=uColors[int(aLook.y)];vA=mix(.1,1.,smoothstep(uClear-60.,uClear+10.,aAt.x));
 }`
@@ -20,7 +23,7 @@ flat in vec4 vLook;in vec3 vColor;in float vA;uniform sampler2D uAtlas;out vec4 
 void main(){
  vec2 p=gl_PointCoord-.5;p=vec2(p.x*vLook.z+p.y*vLook.w,-p.x*vLook.w+p.y*vLook.z);
  if(max(abs(p.x),abs(p.y))>.49)discard;
- float a=texture(uAtlas,(vLook.xy+p+.5)/vec2(${COLUMNS}.,${ROWS}.)).a*vA;frag=vec4(vColor*a,a);
+ float a=texture(uAtlas,(vLook.xy+p+.5)/vec2(${COLUMNS}.,${ROWS}.),-.7).a*vA;frag=vec4(vColor*a,a);
 }`
 const BOX_V=HEAD+`layout(location=0) in vec2 aAt;uniform vec4 uBox;uniform vec2 uSize;void main(){vec2 p=uBox.xy+aAt*uBox.zw;gl_Position=vec4(p.x/uSize.x*2.-1.,1.-p.y/uSize.y*2.,0.,1.);}`
 const BOX_F=HEAD+`uniform vec4 uColor;out vec4 frag;void main(){frag=vec4(uColor.rgb*uColor.a,uColor.a);}`
@@ -62,7 +65,7 @@ async function start(){
  function measure(){
   const host=canvas.getBoundingClientRect(),r=stage.getBoundingClientRect(),before=area
   size={w:canvas.clientWidth||1,h:canvas.clientHeight||1};area={x:r.left-host.left,y:r.top-host.top,w:r.width,h:Math.min(r.height,innerHeight*.8)}
-  ratio=Math.min(devicePixelRatio,2,Math.sqrt(MAX_PIXELS/(size.w*size.h)))*detail
+  ratio=Math.max(Math.min(devicePixelRatio,1),Math.min(devicePixelRatio,2,Math.sqrt(MAX_PIXELS/(size.w*size.h)))*detail) // 글자가 흐려지지 않게 화면 픽셀보다 낮추지 않는다
   canvas.width=Math.round(size.w*ratio);canvas.height=Math.round(size.h*ratio)
   clear=area.x>200?area.x-20:-100
   if(!count||Math.abs(before.w-area.w)>1||Math.abs(before.h-area.h)>1){
