@@ -1,10 +1,10 @@
 export const cmsConfig = {
-  id: 'jorip-account',
-  name: 'JORIP ACCOUNT · JoripCMS',
-  adminTitle: 'JORIP ACCOUNT · JoripCMS',
+  id: 'jorip-cpa',
+  name: 'JORIP CPA · JoripCMS',
+  adminTitle: 'JORIP CPA · JoripCMS',
   adminDescription: '홈페이지 운영 및 콘텐츠 관리',
-  adminBaseUrl: 'https://jorip-account.joripspace.run/admin',
-  emailDomain: 'jorip-account.joripspace.run',
+  adminBaseUrl: 'https://jorip-cpa.joripspace.run/admin',
+  emailDomain: 'jorip-cpa.joripspace.run',
   lmsVideoProviders: ['youtube', 'vimeo', 'cloudflare-stream'],
   modules: [
     'dashboard',
